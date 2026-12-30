@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offres d'emploi | JOB BOARD</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-4" th:href="@{/}">
+            JOB<span>BOARD</span>
+        </a>
+
+        <a th:href="@{/}" class="btn btn-light">
+            Accueil
+        </a>
+
+    </div>
+
+</nav>
+
+<section class="container py-5">
+
+    <!-- En-tête -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Offres d'emploi</h2>
+            <p class="text-muted">
+                Découvrez les opportunités professionnelles disponibles.
+            </p>
+        </div>
+
+        <a th:href="@{/offers/new}" class="btn btn-primary">
+            + Publier une offre
+        </a>
+
+    </div>
+
+    <!-- Message si aucune offre -->
+    <div th:if="${#lists.isEmpty(offers)}"
+         class="alert alert-info text-center">
+
+        Aucune offre d'emploi disponible pour le moment.
+
+    </div>
+
+    <!-- Liste des offres -->
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4"
+             th:each="offer : ${offers}">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body">
+
+                <span class="badge bg-primary mb-3"
+                      th:text="${offer.type}">
+                    CDI
+                </span>
+
+                    <h4 class="fw-bold"
+                        th:text="${offer.title}">
+                        Développeur Java
+                    </h4>
+
+                    <p class="text-muted"
+                       th:text="${offer.company.name}">
+                        Entreprise
+                    </p>
+
+                    <p th:text="${offer.description}">
+                        Description de l'offre.
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Lieu :</strong>
+                        <span th:text="${offer.location}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Salaire :</strong>
+                        <span th:if="${offer.salary != null}"
+                              th:text="${offer.salary + ' FCFA'}"></span>
+                        <span th:if="${offer.salary == null}">
+                        Non précisé
+                    </span>
+                    </p>
+
+                    <p>
+                        <strong>Statut :</strong>
+
+                        <span class="badge"
+                              th:classappend="${offer.status == 'PUBLISHED'} ? ' bg-success' : (${offer.status == 'DRAFT'} ? ' bg-warning text-dark' : ' bg-secondary')"
+                              th:text="${offer.status}">
+                        PUBLISHED
+                    </span>
+                    </p>
+
+                    <div class="d-flex gap-2">
+
+                        <a th:href="@{/offers/{id}(id=${offer.id})}"
+                           class="btn btn-outline-primary btn-sm">
+                            Voir détails
+                        </a>
+
+                        <form th:action="@{/offers/delete/{id}(id=${offer.id})}"
+                              method="post"
+                              onsubmit="return confirm('Voulez-vous supprimer cette offre ?');">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Supprimer
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="container text-center">
+        <h4>JOB BOARD</h4>
+        <p>Connecter les talents aux opportunités.</p>
+    </div>
+</footer>
+
+</body>
+</html>
